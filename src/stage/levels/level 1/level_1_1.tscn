@@ -109,27 +109,21 @@ limit_bottom = 180
 
 [node name="Breakable tiki torch" parent="PropManager" parent_id_path=PackedInt32Array(1772769532) index="0" unique_id=1356046424 instance=ExtResource("6_ucxni")]
 position = Vector2(336, 112)
-collision_layer = 2
 
 [node name="Breakable tiki torch6" parent="PropManager" parent_id_path=PackedInt32Array(1772769532) index="1" unique_id=100894265 instance=ExtResource("6_ucxni")]
 position = Vector2(272, 136)
-collision_layer = 2
 
 [node name="Breakable tiki torch2" parent="PropManager" parent_id_path=PackedInt32Array(1772769532) index="2" unique_id=1662226141 instance=ExtResource("6_ucxni")]
 position = Vector2(464, 48)
-collision_layer = 2
 
 [node name="Breakable tiki torch3" parent="PropManager" parent_id_path=PackedInt32Array(1772769532) index="3" unique_id=547215200 instance=ExtResource("6_ucxni")]
 position = Vector2(592, 112)
-collision_layer = 2
 
 [node name="Breakable tiki torch4" parent="PropManager" parent_id_path=PackedInt32Array(1772769532) index="4" unique_id=2037181863 instance=ExtResource("6_ucxni")]
 position = Vector2(672, 112)
-collision_layer = 2
 
 [node name="Breakable tiki torch5" parent="PropManager" parent_id_path=PackedInt32Array(1772769532) index="5" unique_id=662463673 instance=ExtResource("6_ucxni")]
 position = Vector2(760, 64)
-collision_layer = 2
 
 [node name="camp fire" parent="." index="6" unique_id=403609203 instance=ExtResource("3_7e248")]
 position = Vector2(392, 144)
@@ -167,7 +161,7 @@ damaged_state = SubResource("Resource_m384a")
 
 [node name="bone walker 5" parent="ActorManager" parent_id_path=PackedInt32Array(411187778) index="5" unique_id=161866868 instance=ExtResource("4_m6153")]
 position = Vector2(696, 80)
-currentMovementMode = 3
+currentMovementMode = 1
 movement_mode_on_awake = 1
 is_active = true
 is_awake = true
@@ -175,7 +169,7 @@ damaged_state = SubResource("Resource_g5jvm")
 
 [node name="bone walker 6" parent="ActorManager" parent_id_path=PackedInt32Array(411187778) index="6" unique_id=981386775 instance=ExtResource("4_m6153")]
 position = Vector2(632, 96)
-currentMovementMode = 3
+currentMovementMode = 1
 movement_mode_on_awake = 1
 is_active = true
 is_awake = true
