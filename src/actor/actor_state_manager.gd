@@ -12,5 +12,6 @@ func match_state(state: BaseActor.STATES, actor: BaseActor) -> BaseState:
         BaseActor.STATES.LANDING: return actor.landing_state
         BaseActor.STATES.DUCKING:return actor.ducking_state
         BaseActor.STATES.DAMAGED: return actor.damaged_state
+        BaseActor.STATES.AWAKEN: return actor.awaken_state
         
     return null

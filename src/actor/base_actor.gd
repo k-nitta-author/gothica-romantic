@@ -22,7 +22,7 @@ var direction : Vector2
 enum ACTOR_TYPE{ PLAYER, ENEMY, SPECIAL}
 
 # all the possible states
-enum STATES{ IDLE, MOVING, JUMPING, FALLLING, MELEE, SHOOT, DUCKING, LANDING , DAMAGED}
+enum STATES{ IDLE, MOVING, JUMPING, FALLLING, MELEE, SHOOT, DUCKING, LANDING , DAMAGED, AWAKEN}
 
 @export var immune_to_stun: bool # if true, the enemy is unable to be stunned when damaged
 
@@ -82,6 +82,7 @@ var previous_state : STATES
 @export var falling_state: FallingState
 @export var ducking_state: DuckingState
 @export var damaged_state: DamagedState
+@export var awaken_state: AwakenState
 
 @export_category("Misc")
 @export var is_flipped : bool: set = set_is_flipped

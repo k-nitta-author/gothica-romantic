@@ -6,19 +6,25 @@
 [ext_resource type="Script" uid="uid://dmjhev2pahl57" path="res://src/state/actor/damagedState.gd" id="3_sffo0"]
 [ext_resource type="Shader" uid="uid://cuhhs7yn1jh2l" path="res://src/shader/hitFlashShader.gdshader" id="3_wpd7q"]
 [ext_resource type="Animation" uid="uid://dc4oqu1m6whdy" path="res://src/actor/damaged.res" id="5_0wmbo"]
+[ext_resource type="Script" uid="uid://b58kyclkirxmn" path="res://src/state/actor/awakenState.gd" id="5_m6t3r"]
 [ext_resource type="Script" uid="uid://bdk03xab8qtyc" path="res://src/actor/enemy/enemy_sprite.gd" id="5_psi1y"]
 
-[sub_resource type="Resource" id="Resource_yl6gb"]
+[sub_resource type="Resource" id="Resource_lv8jb"]
 resource_local_to_scene = true
 script = ExtResource("3_fsouq")
 metadata/_custom_type_script = "uid://bxro0yfjng3td"
 
-[sub_resource type="Resource" id="Resource_m6t3r"]
+[sub_resource type="Resource" id="Resource_v27vx"]
 resource_local_to_scene = true
 script = ExtResource("3_sffo0")
 metadata/_custom_type_script = "uid://dmjhev2pahl57"
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_lv8jb"]
+[sub_resource type="Resource" id="Resource_07jl7"]
+resource_local_to_scene = true
+script = ExtResource("5_m6t3r")
+metadata/_custom_type_script = "uid://b58kyclkirxmn"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_68s63"]
 resource_local_to_scene = true
 shader = ExtResource("3_wpd7q")
 shader_parameter/active = false
@@ -114,12 +120,13 @@ melee_limit = 100.0
 default_state_on_awake = 0
 actorType = 1
 speed = 19.655
-falling_state = SubResource("Resource_yl6gb")
-damaged_state = SubResource("Resource_m6t3r")
+falling_state = SubResource("Resource_lv8jb")
+damaged_state = SubResource("Resource_v27vx")
+awaken_state = SubResource("Resource_07jl7")
 is_stunned = true
 
 [node name="Sprite2D" parent="." index="1" unique_id=90387062]
-material = SubResource("ShaderMaterial_lv8jb")
+material = SubResource("ShaderMaterial_68s63")
 script = ExtResource("5_psi1y")
 is_hit_flashing = true
 

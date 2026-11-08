@@ -5,8 +5,13 @@ extends BaseEnemy
 enum MOVEMENT_MODE {CHASE_PLAYER, PATROL, ATTACKING, STATIONARY}
 
 @export var currentMovementMode : MOVEMENT_MODE
+@export var movement_mode_on_awake : MOVEMENT_MODE
 
 var noticed_player_on_floor := true
+
+func awaken() -> void:
+	super()
+	currentMovementMode = movement_mode_on_awake
 
 func stop_if_reach_slope(delta) -> void:
 	if test_move(transform, direction * speed * delta):
@@ -26,12 +31,17 @@ func _ready() -> void:
 	# TODO: test this out when possible
 	# tentative place where this code goes
 	if currentMovementMode == MOVEMENT_MODE.STATIONARY:
-		speed = 0
+		stop()
+
+func damage(area: Area2D) -> void:
+	super(area)
+	currentMovementMode = movement_mode_on_awake
 
 func update(delta):
 
 	super(delta)
 	match currentMovementMode:
+
 		MOVEMENT_MODE.CHASE_PLAYER:
 			stop_if_reach_slope(delta)
 
@@ -56,6 +66,9 @@ func update(delta):
 
 		MOVEMENT_MODE.ATTACKING:
 			pass
+
+		MOVEMENT_MODE.STATIONARY:
+			stop()
 
 func update_seek_right() -> void:
 	seek_right = !(player.global_position.x < global_position.x)

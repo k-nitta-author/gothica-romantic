@@ -93,14 +93,10 @@ func set_is_awake(value: bool):
 	var old_value = is_awake
 	is_awake = value
 
-	if !self.is_node_ready(): await ready
+	if !is_node_ready(): await ready
 
-	if is_awake and is_awake != old_value: 
-	
-		if anim.has_animation("awaken"):
-			anim.play("awaken")		
-		else:
-			awaken()
+	if is_awake and is_awake != old_value:
+		selected_state = STATES.AWAKEN
 		
 func set_is_flipped(value: bool):
 
@@ -119,6 +115,12 @@ func on_hitbox_entered(area: Area2D):
 
 	if Engine.is_editor_hint(): return
 
+	damage(area)
+
+	selected_state = STATES.DAMAGED
+
+func damage(area: Area2D) -> void:
+	
 	# check if the area belongs to a boss type enemy
 	if area.owner is BaseEnemy:
 		if area.owner.is_boss and area.owner.is_attacking:
@@ -131,13 +133,11 @@ func on_hitbox_entered(area: Area2D):
 			can_see_player = true
 			is_active = true
 			is_awake = true
-			selected_state = default_state_on_awake
-
-	selected_state = STATES.DAMAGED
+			selected_state = STATES.AWAKEN
 
 func on_vision_area_entered(_area: Area2D):
 	
-	if !is_awake: awaken()
+	if !is_awake: selected_state = STATES.AWAKEN
 
 func awaken() -> void:
 	can_see_player = true
