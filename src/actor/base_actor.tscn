@@ -5,8 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://rp5sdj2ja1c5" path="res://src/sound effects/sound_sfx_stream.tscn" id="2_mo27s"]
 [ext_resource type="Script" uid="uid://bu3ef8fsfcrye" path="res://src/actor/hitbox.gd" id="3_eb8bh"]
 [ext_resource type="FontFile" uid="uid://ckjyw0le0uxau" path="res://assets/font/PIXELADE.TTF" id="3_ego3k"]
-[ext_resource type="Script" uid="uid://pc22v4xns2ou" path="res://src/actor/actor_state_manager.gd" id="6_c31o2"]
-[ext_resource type="Script" uid="uid://ms5m7a6eorou" path="res://src/actor/hp_manager.gd" id="7_c31o2"]
+[ext_resource type="Script" uid="uid://pc22v4xns2ou" path="res://src/stage/manager/actor_state_manager.gd" id="6_c31o2"]
+[ext_resource type="Script" uid="uid://ms5m7a6eorou" path="res://src/stage/manager/hp_manager.gd" id="7_c31o2"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_sffo0"]
 resource_local_to_scene = true
