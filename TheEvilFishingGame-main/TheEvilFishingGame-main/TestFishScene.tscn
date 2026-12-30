@@ -1,0 +1,53 @@
+[gd_scene load_steps=2 format=3 uid="uid://bf072pknxnlp7"]
+
+[ext_resource type="PackedScene" uid="uid://d3davu5xabmyl" path="res://fish.tscn" id="1_gmrq5"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Fish" parent="." instance=ExtResource("1_gmrq5")]
+position = Vector2(137, 211)
+
+[node name="Fish2" parent="." instance=ExtResource("1_gmrq5")]
+position = Vector2(286, 57)
+
+[node name="Fish3" parent="." instance=ExtResource("1_gmrq5")]
+position = Vector2(192, 119)
+direction = Vector2(0.5, 1)
+LookRadius = 120.0
+
+[node name="Fish4" parent="." instance=ExtResource("1_gmrq5")]
+position = Vector2(279, 196)
+
+[node name="Fish5" parent="." instance=ExtResource("1_gmrq5")]
+position = Vector2(708, 391)
+direction = Vector2(0.5, -1)
+
+[node name="Fish6" parent="." instance=ExtResource("1_gmrq5")]
+position = Vector2(857, 237)
+direction = Vector2(0.5, -1)
+
+[node name="Fish7" parent="." instance=ExtResource("1_gmrq5")]
+position = Vector2(763, 299)
+direction = Vector2(0.5, -1)
+LookRadius = 120.0
+
+[node name="Fish8" parent="." instance=ExtResource("1_gmrq5")]
+position = Vector2(850, 376)
+direction = Vector2(0.5, -1)
+
+[node name="Fish9" parent="." instance=ExtResource("1_gmrq5")]
+position = Vector2(354, 393)
+direction = Vector2(0.5, -1)
+
+[node name="Fish10" parent="." instance=ExtResource("1_gmrq5")]
+position = Vector2(503, 239)
+direction = Vector2(0.5, -1)
+
+[node name="Fish11" parent="." instance=ExtResource("1_gmrq5")]
+position = Vector2(409, 301)
+direction = Vector2(0.5, -1)
+LookRadius = 120.0
+
+[node name="Fish12" parent="." instance=ExtResource("1_gmrq5")]
+position = Vector2(496, 378)
+direction = Vector2(0.5, -1)

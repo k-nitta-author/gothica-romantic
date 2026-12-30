@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://kp2hbrgih8vh"]
+
+[ext_resource type="Script" uid="uid://cn15b3y5acqv4" path="res://src/StartScreen.cs" id="1_pvgo3"]
+
+[node name="StartScreen" type="Control" unique_id=2132967053]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_pvgo3")
+metadata/_edit_lock_ = true
+
+[node name="startButton" type="Button" parent="." unique_id=1917079289]
+layout_mode = 0
+offset_left = 147.0
+offset_top = 77.0
+offset_right = 192.0
+offset_bottom = 108.0
+text = "start"
+
+[node name="loadButton" type="Button" parent="." unique_id=1106025454]
+layout_mode = 0
+offset_left = 266.0
+offset_top = 77.0
+offset_right = 308.0
+offset_bottom = 108.0
+text = "load"
+
+[node name="settingsButton" type="Button" parent="." unique_id=1790528495]
+layout_mode = 0
+offset_left = 128.0
+offset_top = 129.0
+offset_right = 197.0
+offset_bottom = 160.0
+text = "settings"
+
+[node name="galleryButton" type="Button" parent="." unique_id=438461677]
+layout_mode = 0
+offset_left = 270.0
+offset_top = 126.0
+offset_right = 330.0
+offset_bottom = 157.0
+text = "gallery"
+
+[node name="extraButton" type="Button" parent="." unique_id=895731608]
+layout_mode = 0
+offset_left = 287.0
+offset_top = 187.0
+offset_right = 344.0
+offset_bottom = 218.0
+text = "extras"
+
+[node name="creditsButton" type="Button" parent="." unique_id=1718294214]
+layout_mode = 0
+offset_left = 144.0
+offset_top = 185.0
+offset_right = 205.0
+offset_bottom = 216.0
+text = "credits"
+
+[node name="quitButton" type="Button" parent="." unique_id=1538224576]
+layout_mode = 0
+offset_left = 226.0
+offset_top = 263.0
+offset_right = 265.0
+offset_bottom = 294.0
+text = "quit"

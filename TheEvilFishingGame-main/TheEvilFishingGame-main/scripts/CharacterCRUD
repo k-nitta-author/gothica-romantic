@@ -1,0 +1,49 @@
+import json
+import sqlite3
+
+import os.path as path
+
+from uuid import uuid4 as uuid
+from csv import DictWriter, DictReader
+
+dirname = path.abspath("../data")
+encyclopedia_file_name = "character_encyclopedia.csv"
+
+full_encyclopedia_path = path.join(dirname, encyclopedia_file_name)
+
+field_names = ["id", "name", "description"]
+
+# static class for handling CRUD operations on Dialog Data
+class Character:
+
+    def create_file() -> str:
+
+        with open(full_encyclopedia_path) as file:
+
+            writer = DictWriter(file, fieldnames=field_names)
+
+    def create() -> str:
+
+        data = {
+            "id": str(uuid),
+            "name": input("Input Name: "),
+            "description": ""
+        }
+
+        with open(full_encyclopedia_path) as file:
+
+            writer = DictWriter(file, fieldnames=field_names)
+
+            writer.writerow()
+
+    def read() -> str:
+        pass
+
+    def update() -> str:
+        pass
+
+    def delete() -> str:
+        
+        with open(full_encyclopedia_path) as file:
+            
+            reader = DictReader(file, fieldnames=field_names)

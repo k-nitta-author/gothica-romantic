@@ -1,0 +1,10 @@
+[gd_resource type="StyleBoxTexture" load_steps=2 format=3 uid="uid://0eqnkbdkuv8k"]
+
+[ext_resource type="Texture2D" uid="uid://c3se7mrua0v1s" path="res://public/assets/images/test/panel_texture.png" id="1_5cih4"]
+
+[resource]
+texture = ExtResource("1_5cih4")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0

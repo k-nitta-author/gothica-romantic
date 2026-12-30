@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cwqe7p81k30gb"]
+
+[ext_resource type="Script" uid="uid://cmh68fq1e5ow3" path="res://src/stages/maps/Map.cs" id="1_xugkg"]
+
+[node name="Map" type="Node2D" unique_id=1946856949]
+z_index = -1
+script = ExtResource("1_xugkg")

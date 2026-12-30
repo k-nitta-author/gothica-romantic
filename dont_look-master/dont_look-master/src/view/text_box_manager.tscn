@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://dhu85ey0p2a0g"]
+
+[ext_resource type="Script" uid="uid://dmc7ffxgb0afo" path="res://src/view/TextBoxManager.cs" id="1_ifkoc"]
+
+[node name="TextBoxManager" type="Control" unique_id=1853370807]
+clip_contents = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ifkoc")
+
+[node name="Panel" type="Panel" parent="." unique_id=697956063]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -191.0
+offset_top = -300.0
+offset_right = 206.0
+offset_bottom = 200.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1302950954]
+layout_mode = 0
+offset_left = 402.0
+offset_top = 31.0
+offset_right = 764.0
+offset_bottom = 480.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer" unique_id=1972815689]
+layout_mode = 2
+theme_override_constants/separation = 60
+
+[node name="nextButton" type="Button" parent="." unique_id=1021499310]
+layout_mode = 0
+offset_left = 395.0
+offset_top = 483.0
+offset_right = 773.0
+offset_bottom = 514.0
+text = "Next"

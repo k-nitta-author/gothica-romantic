@@ -1,0 +1,35 @@
+[gd_scene load_steps=5 format=3 uid="uid://cl44536hon11g"]
+
+[ext_resource type="Script" uid="uid://buq7t0exwv6rs" path="res://src/entity/overworld/NpcActor.cs" id="1_ji0a3"]
+[ext_resource type="Texture2D" uid="uid://h0hvxgdvk0bn" path="res://public/assets/images/Simon Sprite.png" id="2_1pyuy"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5pifj"]
+radius = 12.0
+height = 34.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1pyuy"]
+
+[node name="NpcActor" type="CharacterBody2D"]
+script = ExtResource("1_ji0a3")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CapsuleShape2D_5pifj")
+
+[node name="Body" type="Sprite2D" parent="."]
+texture = ExtResource("2_1pyuy")
+hframes = 10
+region_enabled = true
+region_rect = Rect2(0, 16, 160, 32)
+
+[node name="Head" type="Sprite2D" parent="."]
+position = Vector2(1, -20)
+texture = ExtResource("2_1pyuy")
+hframes = 5
+frame = 1
+region_enabled = true
+region_rect = Rect2(0, 0, 80, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_1pyuy")

@@ -1,0 +1,108 @@
+[gd_scene load_steps=4 format=3 uid="uid://bjgdsx2vf0jal"]
+
+[ext_resource type="Theme" uid="uid://7068jl8bdcio" path="res://public/assets/themes/MainTheme.tres" id="1_0w4gt"]
+[ext_resource type="Texture2D" uid="uid://qwy1oiw3fv1p" path="res://icon.svg" id="1_s4koc"]
+[ext_resource type="Script" uid="uid://ckyxvq1jnql25" path="res://src/entity/screens/ShopUi.cs" id="2_ylvll"]
+
+[node name="ShopUI" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_0w4gt")
+script = ExtResource("2_ylvll")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -107.0
+offset_top = 45.0
+offset_right = 95.0
+offset_bottom = 200.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 128
+text = "Shop"
+
+[node name="Items" type="ItemList" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -50.0
+offset_right = 810.0
+offset_bottom = 229.0
+grow_vertical = 2
+
+[node name="QtyModal" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 401.0
+offset_top = 230.0
+offset_right = 618.0
+offset_bottom = 424.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="QtyModal"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="QtyModal/VBoxContainer"]
+layout_mode = 2
+text = "How Many?"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="QtyModal/VBoxContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="QtyModal/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "1"
+horizontal_alignment = 1
+
+[node name="Portrait" type="TextureRect" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 464.0
+offset_top = 604.0
+offset_right = 704.0
+offset_bottom = 854.0
+texture = ExtResource("1_s4koc")
+
+[node name="Anim" type="AnimationPlayer" parent="."]
+
+[node name="ButtonsContainer" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 451.0
+offset_top = 395.0
+offset_right = 689.0
+offset_bottom = 563.0
+metadata/_edit_group_ = true
+
+[node name="BuyButton" type="Button" parent="ButtonsContainer"]
+layout_mode = 2
+text = "buy"
+
+[node name="SellButton" type="Button" parent="ButtonsContainer"]
+layout_mode = 2
+text = "SELL"
+
+[node name="TalkButton" type="Button" parent="ButtonsContainer"]
+layout_mode = 2
+text = "talk"
+
+[node name="ExitButton" type="Button" parent="ButtonsContainer"]
+layout_mode = 2
+text = "EXIT"

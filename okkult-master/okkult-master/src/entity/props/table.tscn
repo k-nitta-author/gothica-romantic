@@ -1,0 +1,32 @@
+[gd_scene load_steps=7 format=3 uid="uid://dqgci8j6fyvgm"]
+
+[ext_resource type="Script" uid="uid://cu3pjg04outyu" path="res://src/entity/props/Table.cs" id="1_kq5cc"]
+[ext_resource type="Texture2D" uid="uid://qwy1oiw3fv1p" path="res://icon.svg" id="1_xkg0v"]
+[ext_resource type="Script" uid="uid://xhggbdpmv7ed" path="res://src/component/resource/InventoryResource.cs" id="2_y0l76"]
+
+[sub_resource type="Resource" id="Resource_hn6ma"]
+script = ExtResource("2_y0l76")
+Items = Array[String]([])
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xkg0v"]
+radius = 84.2912
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_kq5cc"]
+radius = 94.0
+height = 188.0
+
+[node name="Table" type="StaticBody2D"]
+script = ExtResource("1_kq5cc")
+Tooltip = "Just an ordinary table"
+Inventory = SubResource("Resource_hn6ma")
+
+[node name="Body" type="Sprite2D" parent="."]
+texture = ExtResource("1_xkg0v")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_xkg0v")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CapsuleShape2D_kq5cc")

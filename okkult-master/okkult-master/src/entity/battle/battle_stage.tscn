@@ -1,0 +1,206 @@
+[gd_scene load_steps=12 format=3 uid="uid://c5gg4puwf7ubi"]
+
+[ext_resource type="Script" uid="uid://ci4i5csdbxwrr" path="res://src/entity/battle/BattleStage.cs" id="1_edkr7"]
+[ext_resource type="AudioStream" uid="uid://mr3xq14rdhmr" path="res://public/assets/music/Extermination Front.ogg" id="2_0k87j"]
+[ext_resource type="PackedScene" uid="uid://bfr2njy5n3mxo" path="res://src/entity/battle/BattlePlayer.tscn" id="2_4m3k6"]
+[ext_resource type="PackedScene" uid="uid://dtwnpkpytnmqf" path="res://src/entity/battle/MobBattler.tscn" id="3_euhho"]
+[ext_resource type="PackedScene" uid="uid://d03h8wr4i4w21" path="res://src/component/hud.tscn" id="5_o2leg"]
+
+[sub_resource type="Shader" id="Shader_4lrde"]
+resource_local_to_scene = true
+code = "shader_type canvas_item;
+
+uniform vec4 outline_color : source_color = vec4(1, 1, 1, 1);
+uniform float outline_thickness : hint_range(0, 10) = 1.0;
+
+// This shader is used to draw a 1 pixel outline around a texture.
+// The outline thickness is specified by the outline_thickness uniform.
+// The outline color is specified by the outline_color uniform.
+void fragment() {
+    vec4 tex = texture(TEXTURE, UV);
+    float alpha = tex.a;
+
+    // Calculate the outline
+    float outline = 0.0;
+    if (alpha > 0.0) {
+        vec2 offset = vec2(outline_thickness, 0);
+        float neighbor_alpha = texture(TEXTURE, UV + offset).a;
+        if (neighbor_alpha == 0.0) {
+            outline = 1.0;
+        }
+
+        offset = vec2(-outline_thickness, 0);
+        neighbor_alpha = texture(TEXTURE, UV + offset).a;
+        if (neighbor_alpha == 0.0) {
+            outline = 1.0;
+        }
+
+        offset = vec2(0, outline_thickness);
+        neighbor_alpha = texture(TEXTURE, UV + offset).a;
+        if (neighbor_alpha == 0.0) {
+            outline = 1.0;
+        }
+
+        offset = vec2(0, -outline_thickness);
+        neighbor_alpha = texture(TEXTURE, UV + offset).a;
+        if (neighbor_alpha == 0.0) {
+            outline = 1.0;
+        }
+    }
+
+    // Combine the original texture with the outline
+    vec4 col = tex;
+    col.rgb = mix(col.rgb, outline_color.rgb, outline);
+    col.a = alpha;
+
+    COLOR = col;
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0k87j"]
+resource_local_to_scene = true
+shader = SubResource("Shader_4lrde")
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 0.0
+
+[sub_resource type="Shader" id="Shader_cu6qr"]
+resource_local_to_scene = true
+code = "shader_type canvas_item;
+
+uniform vec4 outline_color : source_color = vec4(1, 1, 1, 1);
+uniform float outline_thickness : hint_range(0, 10) = 1.0;
+
+// This shader is used to draw a 1 pixel outline around a texture.
+// The outline thickness is specified by the outline_thickness uniform.
+// The outline color is specified by the outline_color uniform.
+void fragment() {
+    vec4 tex = texture(TEXTURE, UV);
+    float alpha = tex.a;
+
+    // Calculate the outline
+    float outline = 0.0;
+    if (alpha > 0.0) {
+        vec2 offset = vec2(outline_thickness, 0);
+        float neighbor_alpha = texture(TEXTURE, UV + offset).a;
+        if (neighbor_alpha == 0.0) {
+            outline = 1.0;
+        }
+
+        offset = vec2(-outline_thickness, 0);
+        neighbor_alpha = texture(TEXTURE, UV + offset).a;
+        if (neighbor_alpha == 0.0) {
+            outline = 1.0;
+        }
+
+        offset = vec2(0, outline_thickness);
+        neighbor_alpha = texture(TEXTURE, UV + offset).a;
+        if (neighbor_alpha == 0.0) {
+            outline = 1.0;
+        }
+
+        offset = vec2(0, -outline_thickness);
+        neighbor_alpha = texture(TEXTURE, UV + offset).a;
+        if (neighbor_alpha == 0.0) {
+            outline = 1.0;
+        }
+    }
+
+    // Combine the original texture with the outline
+    vec4 col = tex;
+    col.rgb = mix(col.rgb, outline_color.rgb, outline);
+    col.a = alpha;
+
+    COLOR = col;
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jnuji"]
+resource_local_to_scene = true
+shader = SubResource("Shader_cu6qr")
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 0.0
+
+[sub_resource type="Shader" id="Shader_qoghq"]
+resource_local_to_scene = true
+code = "shader_type canvas_item;
+
+uniform vec4 outline_color : source_color = vec4(1, 1, 1, 1);
+uniform float outline_thickness : hint_range(0, 10) = 1.0;
+
+// This shader is used to draw a 1 pixel outline around a texture.
+// The outline thickness is specified by the outline_thickness uniform.
+// The outline color is specified by the outline_color uniform.
+void fragment() {
+    vec4 tex = texture(TEXTURE, UV);
+    float alpha = tex.a;
+
+    // Calculate the outline
+    float outline = 0.0;
+    if (alpha > 0.0) {
+        vec2 offset = vec2(outline_thickness, 0);
+        float neighbor_alpha = texture(TEXTURE, UV + offset).a;
+        if (neighbor_alpha == 0.0) {
+            outline = 1.0;
+        }
+
+        offset = vec2(-outline_thickness, 0);
+        neighbor_alpha = texture(TEXTURE, UV + offset).a;
+        if (neighbor_alpha == 0.0) {
+            outline = 1.0;
+        }
+
+        offset = vec2(0, outline_thickness);
+        neighbor_alpha = texture(TEXTURE, UV + offset).a;
+        if (neighbor_alpha == 0.0) {
+            outline = 1.0;
+        }
+
+        offset = vec2(0, -outline_thickness);
+        neighbor_alpha = texture(TEXTURE, UV + offset).a;
+        if (neighbor_alpha == 0.0) {
+            outline = 1.0;
+        }
+    }
+
+    // Combine the original texture with the outline
+    vec4 col = tex;
+    col.rgb = mix(col.rgb, outline_color.rgb, outline);
+    col.a = alpha;
+
+    COLOR = col;
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_s236n"]
+resource_local_to_scene = true
+shader = SubResource("Shader_qoghq")
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 0.0
+
+[node name="BattleStage" type="CanvasLayer"]
+script = ExtResource("1_edkr7")
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_0k87j")
+
+[node name="Anim" type="AnimationPlayer" parent="."]
+
+[node name="BattlePlayer" parent="." instance=ExtResource("2_4m3k6")]
+position = Vector2(629, 472)
+Atk = 1
+
+[node name="MobBattler2" parent="." instance=ExtResource("3_euhho")]
+material = SubResource("ShaderMaterial_0k87j")
+position = Vector2(851, 191)
+_hp = 2
+
+[node name="MobBattler3" parent="." instance=ExtResource("3_euhho")]
+material = SubResource("ShaderMaterial_jnuji")
+position = Vector2(573, 189)
+_hp = 4
+
+[node name="MobBattler" parent="." instance=ExtResource("3_euhho")]
+material = SubResource("ShaderMaterial_s236n")
+position = Vector2(298, 187)
+_hp = 2
+
+[node name="Hud" parent="." instance=ExtResource("5_o2leg")]
+
+[node name="BG" type="Sprite2D" parent="."]

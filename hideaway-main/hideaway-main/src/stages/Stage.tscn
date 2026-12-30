@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://cic5xbbe7ov5h"]
+
+[ext_resource type="Script" uid="uid://bwmu4cfypad60" path="res://src/stages/Stage.cs" id="1_olo1p"]
+[ext_resource type="PackedScene" uid="uid://ys3essiotcyy" path="res://src/ui/hud/hud.tscn" id="2_16kgp"]
+[ext_resource type="PackedScene" uid="uid://bmc0q0jr8wvjl" path="res://src/entities/player/player.tscn" id="3_kpuq2"]
+
+[sub_resource type="Animation" id="Animation_4rd2o"]
+resource_name = "new_animation"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_bhpdy"]
+_data = {
+&"new_animation": SubResource("Animation_4rd2o")
+}
+
+[sub_resource type="TileSet" id="TileSet_snlf4"]
+
+[node name="Stage" type="Node2D" unique_id=1932396742]
+script = ExtResource("1_olo1p")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=461459868]
+libraries/ = SubResource("AnimationLibrary_bhpdy")
+
+[node name="Hud" parent="." unique_id=1237219543 instance=ExtResource("2_16kgp")]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=888624065]
+anchor_mode = 0
+zoom = Vector2(4, 4)
+
+[node name="Player" parent="." unique_id=1983929955 instance=ExtResource("3_kpuq2")]
+position = Vector2(268, 147)
+Speed = 100.0
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1808686092]
+tile_set = SubResource("TileSet_snlf4")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=448142162]

@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://cc4bilxfny4kv"]
+
+[ext_resource type="Script" uid="uid://dlcdv8d72wtor" path="res://src/entity/stages/Stage.cs" id="1_wcqdm"]
+[ext_resource type="PackedScene" uid="uid://b03f4tm4ixlee" path="res://src/entity/player.tscn" id="2_uglqx"]
+[ext_resource type="Shader" uid="uid://bcnfjeuv8s58t" path="res://public/assets/shaders/HitFlash.gdshader" id="3_6wmhx"]
+[ext_resource type="PackedScene" uid="uid://cuyfl1xiwdacw" path="res://src/entity/overworld/hud/hud.tscn" id="4_3q7e2"]
+[ext_resource type="AudioStream" uid="uid://hfh1fb42ap8x" path="res://public/assets/music/Infested Floors.ogg" id="5_6wmhx"]
+[ext_resource type="Script" uid="uid://bvboiqsx8p2ai" path="res://src/component/BlackBoard.cs" id="6_uglqx"]
+[ext_resource type="PackedScene" uid="uid://cd55xgye7ulb8" path="res://src/entity/props/Door.tscn" id="8_0xd2q"]
+[ext_resource type="PackedScene" uid="uid://dqgci8j6fyvgm" path="res://src/entity/props/table.tscn" id="8_plrbd"]
+[ext_resource type="Script" uid="uid://cac70hiqni40q" path="res://src/entity/stages/AreaTrigger.cs" id="9_plrbd"]
+[ext_resource type="PackedScene" uid="uid://cl44536hon11g" path="res://src/entity/overworld/NpcActor.tscn" id="10_tff8e"]
+[ext_resource type="PackedScene" uid="uid://8k0ufcb0e51h" path="res://src/entity/overworld/MobEnemy.tscn" id="11_jaggt"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jaggt"]
+resource_local_to_scene = true
+shader = ExtResource("3_6wmhx")
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/flash_intensity = 0.0
+shader_parameter/flash_duration = 0.0
+shader_parameter/time_passed = 0.2
+
+[node name="Stage" type="Node2D" unique_id=2068837670]
+script = ExtResource("1_wcqdm")
+
+[node name="player" parent="." unique_id=1002721252 instance=ExtResource("2_uglqx")]
+material = SubResource("ShaderMaterial_jaggt")
+position = Vector2(298, 162)
+Speed = 108.0
+metadata/_edit_group_ = true
+
+[node name="Camera2D" type="Camera2D" parent="player" unique_id=552718363]
+zoom = Vector2(3, 3)
+
+[node name="BgMusic" type="AudioStreamPlayer" parent="." unique_id=151068480]
+stream = ExtResource("5_6wmhx")
+volume_db = -16.208
+autoplay = true
+
+[node name="hud" parent="." unique_id=635062704 instance=ExtResource("4_3q7e2")]
+
+[node name="BlackBoard" type="Node" parent="." unique_id=42142216]
+script = ExtResource("6_uglqx")
+Data = Dictionary[String, Variant]({
+"player_active": true
+})
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=580166719]
+
+[node name="Door" parent="." unique_id=65181282 instance=ExtResource("8_0xd2q")]
+position = Vector2(83, 75)
+Tooltip = "I am a good Door"
+
+[node name="Table" parent="." unique_id=803680357 instance=ExtResource("8_plrbd")]
+position = Vector2(175, 288)
+
+[node name="AreaTrigger" type="Area2D" parent="." unique_id=233169840]
+script = ExtResource("9_plrbd")
+
+[node name="NpcActor" parent="." unique_id=1649558806 instance=ExtResource("10_tff8e")]
+position = Vector2(439, 256)
+
+[node name="MobEnemy" parent="." unique_id=1534713318 instance=ExtResource("11_jaggt")]
+position = Vector2(249, 78)

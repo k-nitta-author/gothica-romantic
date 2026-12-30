@@ -1,0 +1,33 @@
+[gd_scene load_steps=8 format=3 uid="uid://cd55xgye7ulb8"]
+
+[ext_resource type="Script" uid="uid://cd0adt7af6fg4" path="res://src/entity/props/Door.cs" id="1_rrw5g"]
+[ext_resource type="Texture2D" uid="uid://y03p7ldtgomv" path="res://public/assets/images/hotel_door.png" id="2_0i75s"]
+[ext_resource type="Script" uid="uid://bfr036wseqpc8" path="res://src/component/resource/ItemResource.cs" id="2_ymdch"]
+[ext_resource type="Script" uid="uid://xhggbdpmv7ed" path="res://src/component/resource/InventoryResource.cs" id="3_7m2td"]
+
+[sub_resource type="Resource" id="Resource_ot3qg"]
+script = ExtResource("3_7m2td")
+Items = Array[ExtResource("2_ymdch")]([])
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0i75s"]
+size = Vector2(34, 34)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0i75s"]
+radius = 24.0
+height = 48.0
+
+[node name="Door" type="StaticBody2D"]
+script = ExtResource("1_rrw5g")
+Tooltip = "sa"
+Inventory = SubResource("Resource_ot3qg")
+
+[node name="Body" type="Sprite2D" parent="."]
+texture = ExtResource("2_0i75s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_0i75s")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CapsuleShape2D_0i75s")

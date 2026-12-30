@@ -1,0 +1,64 @@
+{
+    "skills": [
+        {
+            "name": "chop",
+            "type": "atk",
+            "acc": 90,
+            "dmg": 10
+        },
+        {
+            "name": "slash",
+            "type": "atk",
+            "acc": 85,
+            "dmg": 12
+        },
+        {
+            "name": "pierce",
+            "type": "atk",
+            "acc": 80,
+            "dmg": 15
+        },
+        {
+            "name": "defend",
+            "type": "def",
+            "acc": 100,
+            "dmg": 0
+        },
+        {
+            "name": "heal",
+            "type": "sup",
+            "acc": 100,
+            "dmg": -10
+        },
+        {
+            "name": "fireball",
+            "type": "atk",
+            "acc": 75,
+            "dmg": 20
+        },
+        {
+            "name": "ice shard",
+            "type": "atk",
+            "acc": 70,
+            "dmg": 18
+        },
+        {
+            "name": "thunderbolt",
+            "type": "atk",
+            "acc": 65,
+            "dmg": 25
+        },
+        {
+            "name": "poison",
+            "type": "atk",
+            "acc": 75,
+            "dmg": 5
+        },
+        {
+            "name": "cure",
+            "type": "sup",
+            "acc": 100,
+            "dmg": -15
+        }
+    ]
+}

@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://ds224n0q5p6pi"]
+
+[ext_resource type="Script" uid="uid://chhhtt858lmml" path="res://src/view/OptionManager.cs" id="1_ww20k"]
+
+[node name="OptionManager" type="Control" unique_id=515283826]
+layout_mode = 3
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ww20k")
+metadata/_edit_lock_ = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=507350335]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 12.0
+offset_top = 276.0
+offset_right = 12.0
+offset_bottom = 307.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 59
+alignment = 1
+
+[node name="quickSaveButton" type="Button" parent="HBoxContainer" unique_id=41358158]
+layout_mode = 2
+text = "quick save"
+
+[node name="quickLoadButton" type="Button" parent="HBoxContainer" unique_id=1938925497]
+layout_mode = 2
+text = "quick load"
+
+[node name="viewLogButton" type="Button" parent="HBoxContainer" unique_id=2030301757]
+visible = false
+layout_mode = 2
+text = "log"
+
+[node name="viewMenuButton" type="Button" parent="HBoxContainer" unique_id=1096222470]
+layout_mode = 2
+text = "menu"
+
+[node name="skipButton" type="Button" parent="HBoxContainer" unique_id=1455739218]
+layout_mode = 2
+text = "skip"
+
+[node name="AutoButton" type="Button" parent="HBoxContainer" unique_id=165131427]
+layout_mode = 2
+text = "auto"

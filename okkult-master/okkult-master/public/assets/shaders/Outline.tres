@@ -1,0 +1,51 @@
+[gd_resource type="Shader" format=3 uid="uid://cdb1pyp46cl4t"]
+
+[resource]
+resource_local_to_scene = true
+code = "shader_type canvas_item;
+
+uniform vec4 outline_color : source_color = vec4(1, 1, 1, 1);
+uniform float outline_thickness : hint_range(0, 10) = 1.0;
+
+// This shader is used to draw a 1 pixel outline around a texture.
+// The outline thickness is specified by the outline_thickness uniform.
+// The outline color is specified by the outline_color uniform.
+void fragment() {
+    vec4 tex = texture(TEXTURE, UV);
+    float alpha = tex.a;
+
+    // Calculate the outline
+    float outline = 0.0;
+    if (alpha > 0.0) {
+        vec2 offset = vec2(outline_thickness, 0);
+        float neighbor_alpha = texture(TEXTURE, UV + offset).a;
+        if (neighbor_alpha == 0.0) {
+            outline = 1.0;
+        }
+
+        offset = vec2(-outline_thickness, 0);
+        neighbor_alpha = texture(TEXTURE, UV + offset).a;
+        if (neighbor_alpha == 0.0) {
+            outline = 1.0;
+        }
+
+        offset = vec2(0, outline_thickness);
+        neighbor_alpha = texture(TEXTURE, UV + offset).a;
+        if (neighbor_alpha == 0.0) {
+            outline = 1.0;
+        }
+
+        offset = vec2(0, -outline_thickness);
+        neighbor_alpha = texture(TEXTURE, UV + offset).a;
+        if (neighbor_alpha == 0.0) {
+            outline = 1.0;
+        }
+    }
+
+    // Combine the original texture with the outline
+    vec4 col = tex;
+    col.rgb = mix(col.rgb, outline_color.rgb, outline);
+    col.a = alpha;
+
+    COLOR = col;
+}"

@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://roj3s20b6dci"]
+
+[ext_resource type="Script" uid="uid://cu8umkuqy6dhg" path="res://props/Chest.cs" id="1_jdr2s"]
+[ext_resource type="Texture2D" uid="uid://dgdlbevm6uh1y" path="res://icon.svg" id="2_heclu"]
+
+[node name="Chest" type="CharacterBody2D"]
+script = ExtResource("1_jdr2s")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_heclu")

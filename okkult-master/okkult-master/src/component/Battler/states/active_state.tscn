@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://32kf1iclgvda"]
+
+[ext_resource type="Script" uid="uid://bki2gh35fnfck" path="res://src/entity/states/ActiveState.cs" id="1_dledr"]
+
+[node name="ActiveState" type="Node"]
+script = ExtResource("1_dledr")

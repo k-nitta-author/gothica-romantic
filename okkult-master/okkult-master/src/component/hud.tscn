@@ -1,0 +1,138 @@
+[gd_scene load_steps=7 format=3 uid="uid://d03h8wr4i4w21"]
+
+[ext_resource type="Script" uid="uid://fnq8kree1xt7" path="res://src/component/Hud.cs" id="1_4wrm6"]
+[ext_resource type="Theme" uid="uid://7068jl8bdcio" path="res://public/assets/themes/MainTheme.tres" id="2_e2ss5"]
+[ext_resource type="Script" uid="uid://d3w1h6ss3x83n" path="res://src/component/EffectsControl.cs" id="3_b0kmi"]
+[ext_resource type="Script" uid="uid://4md0jk7hwjkj" path="res://src/component/MovesModal.cs" id="3_hp4ab"]
+[ext_resource type="Script" uid="uid://du4vtqlsjgtid" path="res://src/entity/battle/SkillsModal.cs" id="5_5flox"]
+[ext_resource type="PackedScene" uid="uid://cmstlil08qhiv" path="res://src/entity/screens/result_screen.tscn" id="5_b0kmi"]
+
+[node name="Hud" type="CanvasLayer"]
+script = ExtResource("1_4wrm6")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_e2ss5")
+
+[node name="EffectsControl" type="Control" parent="Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_b0kmi")
+metadata/_edit_group_ = true
+metadata/_edit_lock_ = true
+
+[node name="BattlerIcons" type="HBoxContainer" parent="Control"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -4.0
+offset_top = -219.0
+offset_right = -3.0
+offset_bottom = -97.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(0.13, 0.865)
+alignment = 1
+
+[node name="MovesModal" type="PanelContainer" parent="Control"]
+layout_mode = 0
+offset_left = 898.0
+offset_top = 148.0
+offset_right = 1032.0
+offset_bottom = 268.0
+script = ExtResource("3_hp4ab")
+metadata/_edit_group_ = true
+
+[node name="ItemList" type="ItemList" parent="Control/MovesModal"]
+layout_mode = 2
+item_count = 4
+item_0/text = "Attack"
+item_1/text = "Defend"
+item_2/text = "Skill"
+item_3/text = "Run"
+
+[node name="PhaseNotice" type="Label" parent="Control"]
+visible = false
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -293.0
+offset_bottom = -262.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Player Phase"
+horizontal_alignment = 1
+
+[node name="HelpSection" type="Panel" parent="Control"]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = -51.0
+offset_right = 1.0
+offset_bottom = -29.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_e2ss5")
+metadata/_edit_group_ = true
+
+[node name="HelpLabel" type="Label" parent="Control/HelpSection"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 33.0
+offset_top = -11.0
+offset_right = 77.0
+offset_bottom = 12.0
+grow_vertical = 2
+theme_override_font_sizes/font_size = 29
+text = "HELP:"
+vertical_alignment = 1
+
+[node name="HelpBody" type="Label" parent="Control/HelpSection"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 93.0
+offset_top = 1.0
+offset_right = -14.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 10
+text = "LOREM IPSUM DOLOR SIT AMET CONSECTETUR"
+vertical_alignment = 1
+
+[node name="SkillsModal" type="PanelContainer" parent="Control"]
+visible = false
+layout_mode = 0
+offset_right = 309.0
+offset_bottom = 286.0
+script = ExtResource("5_5flox")
+
+[node name="ItemList" type="ItemList" parent="Control/SkillsModal"]
+visible = false
+layout_mode = 2
+
+[node name="ResultScreen" parent="Control" instance=ExtResource("5_b0kmi")]
+layout_mode = 1
+
+[node name="Anim" type="AnimationPlayer" parent="."]

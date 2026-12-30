@@ -1,0 +1,28 @@
+[gd_scene load_steps=6 format=3 uid="uid://cu1pxeftf37g6"]
+
+[ext_resource type="Shader" uid="uid://cdb1pyp46cl4t" path="res://public/assets/shaders/Outline.tres" id="1_kvgsv"]
+[ext_resource type="Script" uid="uid://bty0ksi1a4yiq" path="res://src/entity/battle/MobBattler.cs" id="1_thhbc"]
+[ext_resource type="Texture2D" uid="uid://bk0vn4o6ljhx8" path="res://public/assets/images/hotel maid enemy.png" id="3_es8c3"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_es8c3"]
+shader = ExtResource("1_kvgsv")
+shader_parameter/outline_color = Color(1, 0, 0, 1)
+shader_parameter/outline_thickness = 0.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_thhbc"]
+size = Vector2(167, 159)
+
+[node name="MobBattler" type="Node2D" groups=["MobBattler"]]
+material = SubResource("ShaderMaterial_es8c3")
+script = ExtResource("1_thhbc")
+
+[node name="SelectArea" type="Area2D" parent="."]
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SelectArea"]
+position = Vector2(-0.5, 1.5)
+shape = SubResource("RectangleShape2D_thhbc")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+use_parent_material = true
+texture = ExtResource("3_es8c3")

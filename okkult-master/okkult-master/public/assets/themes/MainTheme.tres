@@ -1,0 +1,11 @@
+[gd_resource type="Theme" load_steps=4 format=3 uid="uid://7068jl8bdcio"]
+
+[ext_resource type="FontFile" uid="uid://ck2cvl4m3obwx" path="res://public/assets/themes/fonts/Sometype_Mono/static/SometypeMono-Medium.ttf" id="1_nf6i0"]
+[ext_resource type="FontFile" uid="uid://bklu0hwojkfhx" path="res://public/assets/themes/fonts/Bebas_Neue/BebasNeue-Regular.ttf" id="1_w0pts"]
+[ext_resource type="StyleBox" uid="uid://0eqnkbdkuv8k" path="res://public/assets/themes/MainStyleBox1.tres" id="1_x7sd8"]
+
+[resource]
+default_font = ExtResource("1_w0pts")
+default_font_size = 25
+ItemList/fonts/font = ExtResource("1_nf6i0")
+Panel/styles/panel = ExtResource("1_x7sd8")

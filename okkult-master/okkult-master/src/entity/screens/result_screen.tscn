@@ -1,0 +1,33 @@
+[gd_scene load_steps=2 format=3 uid="uid://cmstlil08qhiv"]
+
+[ext_resource type="Script" uid="uid://tmr1p1no6ypp" path="res://src/entity/screens/ResultScreen.cs" id="1_uhyg3"]
+
+[node name="ResultScreen" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_uhyg3")
+metadata/_edit_lock_ = true
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -33.5
+offset_right = 33.5
+offset_bottom = 23.0
+grow_horizontal = 2
+text = "RESULTS"
+
+[node name="Label2" type="Label" parent="."]
+layout_mode = 0
+offset_left = 248.0
+offset_top = 247.0
+offset_right = 288.0
+offset_bottom = 270.0
+text = "Level Up"
