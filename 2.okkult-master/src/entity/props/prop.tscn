@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://d3hiehrgo8ejo"]
+
+[ext_resource type="Script" uid="uid://bfs0vb3a66kul" path="res://src/entity/props/Prop.cs" id="1_4ng67"]
+
+[node name="Prop" type="StaticBody2D" groups=["Props"]]
+script = ExtResource("1_4ng67")
+CanInteract = true

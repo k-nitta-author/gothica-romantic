@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://cuyfl1xiwdacw"]
+
+[ext_resource type="Script" uid="uid://ch12ddgimrntd" path="res://src/entity/overworld/hud/Hud.cs" id="1_60ymy"]
+[ext_resource type="PackedScene" uid="uid://bw8f7dhpx5jdc" path="res://src/entity/overworld/hud/pause_control.tscn" id="2_88521"]
+[ext_resource type="PackedScene" uid="uid://c1a5yh3pkr7ey" path="res://src/entity/overworld/hud/notify_modal.tscn" id="2_xwuwi"]
+[ext_resource type="PackedScene" uid="uid://dp20makxr7bus" path="res://src/entity/overworld/hud/cutscene_control.tscn" id="3_745mj"]
+[ext_resource type="PackedScene" uid="uid://uplhojffiene" path="res://src/entity/screens/stats_ui.tscn" id="5_745mj"]
+[ext_resource type="Texture2D" uid="uid://qwy1oiw3fv1p" path="res://icon.svg" id="6_kf28v"]
+[ext_resource type="Script" uid="uid://xlj58m6pfx1f" path="res://src/entity/overworld/hud/DialogModal.cs" id="6_ovwe3"]
+[ext_resource type="PackedScene" uid="uid://gnblbcw28o37" path="res://src/entity/overworld/hud/inventory_modal.tscn" id="8_7gyre"]
+[ext_resource type="Script" uid="uid://gscxc1fg65hj" path="res://src/entity/overworld/hud/InventoryModal.cs" id="9_s0k8f"]
+
+[node name="hud" type="CanvasLayer" unique_id=781095324]
+script = ExtResource("1_60ymy")
+
+[node name="NotifyModal" parent="." unique_id=704373433 instance=ExtResource("2_xwuwi")]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -664.0
+offset_top = -133.0
+offset_right = 664.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="CutsceneControl" parent="." unique_id=340111905 instance=ExtResource("3_745mj")]
+
+[node name="PauseControl" parent="." unique_id=71577684 instance=ExtResource("2_88521")]
+
+[node name="Anim" type="AnimationPlayer" parent="." unique_id=1239173688]
+
+[node name="StatsUI" parent="." unique_id=1740203122 instance=ExtResource("5_745mj")]
+visible = false
+
+[node name="DialogModal" type="Panel" parent="." unique_id=914742718]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -636.0
+offset_top = -181.0
+offset_right = 636.0
+grow_horizontal = 2
+grow_vertical = 0
+script = ExtResource("6_ovwe3")
+
+[node name="TextureRect" type="TextureRect" parent="DialogModal" unique_id=975084169]
+layout_mode = 0
+offset_left = -3.0
+offset_top = -218.0
+offset_right = 151.0
+offset_bottom = -64.0
+texture = ExtResource("6_kf28v")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="DialogModal" unique_id=1199206184]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="DialogModal" unique_id=1533963177]
+layout_mode = 0
+offset_left = 1.0
+offset_top = -43.0
+offset_right = 128.0
+offset_bottom = -20.0
+text = "Character Name"
+
+[node name="InventoryModal" parent="." unique_id=1107584918 instance=ExtResource("8_7gyre")]
+visible = false
+script = ExtResource("9_s0k8f")

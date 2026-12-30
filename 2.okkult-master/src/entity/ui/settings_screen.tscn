@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://coq1oo24fi5gl"]
+
+[ext_resource type="Script" uid="uid://bglqdmu7qvkhs" path="res://src/entity/ui/SettingsScreen.cs" id="1_fs323"]
+
+[node name="SettingsScreen" type="Control" unique_id=1211549203]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_fs323")

@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://utir3ckup6af"]
+
+[ext_resource type="Script" uid="uid://hhd236d136mq" path="res://src/ui/start_screen.gd" id="1_0mrfg"]
+[ext_resource type="Theme" uid="uid://d1145g8rw43b2" path="res://assets/ui/defaultTheme.tres" id="1_657fy"]
+
+[node name="StartScreen" type="Control" unique_id=717691629]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_657fy")
+script = ExtResource("1_0mrfg")
+metadata/_edit_lock_ = true
+
+[node name="Label" type="Label" parent="." unique_id=1851232912]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -38.0
+offset_top = -11.5
+offset_right = 38.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Hideaway"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=560411774]
+layout_mode = 0
+offset_left = 561.0
+offset_top = 402.0
+offset_right = 670.0
+offset_bottom = 597.0
+
+[node name="StartGame" type="LinkButton" parent="VBoxContainer" unique_id=971130531]
+layout_mode = 2
+text = "Start"
+underline = 2
+
+[node name="Quit" type="LinkButton" parent="VBoxContainer" unique_id=69986569]
+layout_mode = 2
+text = "Quit"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1789081306]
+
+[node name="VersionLabel" type="Label" parent="." unique_id=296567633]
+layout_mode = 0
+offset_left = 1023.0
+offset_top = 567.0
+offset_right = 1063.0
+offset_bottom = 590.0
+text = "Version: 0.0.1"
+
+[connection signal="pressed" from="VBoxContainer/StartGame" to="." method="_on_start_game_pressed"]
+[connection signal="pressed" from="VBoxContainer/Quit" to="." method="_on_quit_pressed"]

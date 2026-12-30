@@ -1,0 +1,12 @@
+{
+    "enemies": [
+
+        "enemy1",
+        "enemy2",
+        "enemy3"
+
+    ],
+
+    "lvl_max": 10,
+    "lvl_min": 1
+}

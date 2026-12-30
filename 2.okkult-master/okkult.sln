@@ -1,0 +1,19 @@
+﻿Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2012
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "okkult", "okkult.csproj", "{FF5172E6-00A9-46AE-94A4-E27FA59E8F94}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+	Debug|Any CPU = Debug|Any CPU
+	ExportDebug|Any CPU = ExportDebug|Any CPU
+	ExportRelease|Any CPU = ExportRelease|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{FF5172E6-00A9-46AE-94A4-E27FA59E8F94}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FF5172E6-00A9-46AE-94A4-E27FA59E8F94}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FF5172E6-00A9-46AE-94A4-E27FA59E8F94}.ExportDebug|Any CPU.ActiveCfg = ExportDebug|Any CPU
+		{FF5172E6-00A9-46AE-94A4-E27FA59E8F94}.ExportDebug|Any CPU.Build.0 = ExportDebug|Any CPU
+		{FF5172E6-00A9-46AE-94A4-E27FA59E8F94}.ExportRelease|Any CPU.ActiveCfg = ExportRelease|Any CPU
+		{FF5172E6-00A9-46AE-94A4-E27FA59E8F94}.ExportRelease|Any CPU.Build.0 = ExportRelease|Any CPU
+	EndGlobalSection
+EndGlobal

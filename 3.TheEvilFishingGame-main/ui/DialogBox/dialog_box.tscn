@@ -1,0 +1,39 @@
+[gd_scene load_steps=2 format=3 uid="uid://kp70ko7w1fxh"]
+
+[ext_resource type="Script" uid="uid://coaxguq5iei1d" path="res://ui/DialogBox/DialogBox.cs" id="1_735jw"]
+
+[node name="DialogBox" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_735jw")
+
+[node name="CharacterNameLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 61.0
+offset_top = 450.0
+offset_right = 1021.0
+offset_bottom = 473.0
+text = "Lorem"
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 488.0
+offset_right = 1026.0
+offset_bottom = 619.0
+
+[node name="Body" type="RichTextLabel" parent="PanelContainer"]
+layout_mode = 2
+text = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+
+[node name="Portrait" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Anim" type="AnimationPlayer" parent="."]

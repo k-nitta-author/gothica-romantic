@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://b18av2tv44dsh"]
+
+[ext_resource type="Script" uid="uid://dg8axmr1fuoi5" path="res://src/view/ChoiceBox.cs" id="1_m2js8"]
+
+[node name="ChoiceBox" type="Control" unique_id=761154084]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_m2js8")
+metadata/_edit_lock_ = true

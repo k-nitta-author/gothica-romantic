@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://b03f4tm4ixlee"]
+
+[ext_resource type="Script" uid="uid://dlbwsrnrkn1t3" path="res://src/entity/Player.cs" id="1_vh2d6"]
+[ext_resource type="Texture2D" uid="uid://h0hvxgdvk0bn" path="res://public/assets/images/Simon Sprite.png" id="2_ex5j3"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ex5j3"]
+radius = 9.0
+height = 28.0
+
+[sub_resource type="Animation" id="Animation_2lu4m"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Head:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -19)]
+}
+
+[sub_resource type="Animation" id="Animation_76mi7"]
+resource_name = "anim test"
+length = 0.4
+loop_mode = 1
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 3, 4, 3]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Head:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0, -19), Vector2(-1, -19), Vector2(-2, -19), Vector2(-1, -19)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rvr81"]
+_data = {
+&"RESET": SubResource("Animation_2lu4m"),
+&"anim test": SubResource("Animation_76mi7")
+}
+
+[node name="player" type="CharacterBody2D" unique_id=336610201]
+collision_layer = 3
+script = ExtResource("1_vh2d6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=358954460]
+shape = SubResource("CapsuleShape2D_ex5j3")
+
+[node name="Body" type="Sprite2D" parent="." unique_id=590570880]
+use_parent_material = true
+texture = ExtResource("2_ex5j3")
+hframes = 5
+region_enabled = true
+region_rect = Rect2(0, 16, 80, 32)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1978585909]
+libraries/ = SubResource("AnimationLibrary_rvr81")
+speed_scale = 0.485
+
+[node name="Head" type="Sprite2D" parent="." unique_id=1607603817]
+position = Vector2(0, -19)
+texture = ExtResource("2_ex5j3")
+hframes = 5
+region_enabled = true
+region_rect = Rect2(0, 0, 80, 16)

@@ -1,0 +1,54 @@
+[gd_scene load_steps=4 format=3 uid="uid://cvws0sn5ve8ij"]
+
+[ext_resource type="Texture2D" uid="uid://brww8farigj2a" path="res://public/assets/images/simon battle portrait.png" id="2_1kiyh"]
+[ext_resource type="Script" uid="uid://bpx8cgrm6ttyr" path="res://src/component/Battler/BattlerIcon.cs" id="2_ieihi"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ieihi"]
+atlas = ExtResource("2_1kiyh")
+region = Rect2(80, 0, 80, 128)
+
+[node name="BattlerIcon" type="Panel"]
+custom_minimum_size = Vector2(128, 0)
+offset_top = 38.0
+offset_right = 128.0
+offset_bottom = 166.0
+script = ExtResource("2_ieihi")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 43.0
+offset_top = 129.0
+offset_right = 92.0
+offset_bottom = 152.0
+text = "Player"
+
+[node name="Label2" type="Label" parent="."]
+layout_mode = 0
+offset_left = 85.0
+offset_top = 97.0
+offset_right = 130.0
+offset_bottom = 120.0
+text = "LvlNo"
+
+[node name="Label3" type="Label" parent="."]
+layout_mode = 0
+offset_left = 80.0
+offset_right = 129.0
+offset_bottom = 50.0
+theme_override_font_sizes/font_size = 36
+text = "HP"
+
+[node name="Label4" type="Label" parent="."]
+layout_mode = 0
+offset_left = 78.0
+offset_top = 41.0
+offset_right = 133.0
+offset_bottom = 91.0
+theme_override_font_sizes/font_size = 36
+text = "MP"
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+offset_right = 80.0
+offset_bottom = 128.0
+texture = SubResource("AtlasTexture_ieihi")

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://n3i7sbh2omvp"]
+
+[ext_resource type="Script" uid="uid://v23yun3djoan" path="res://src/game/StoryContext.cs" id="1_f3x30"]
+
+[node name="StoryContext" type="Node" unique_id=159831414]
+script = ExtResource("1_f3x30")

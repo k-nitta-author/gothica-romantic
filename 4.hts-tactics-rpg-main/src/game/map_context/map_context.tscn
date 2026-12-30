@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://cq1q4wve8orks"]
+
+[ext_resource type="Script" uid="uid://ji0utq64nmv7" path="res://src/game/map_context/MapContext.cs" id="1_24em2"]
+[ext_resource type="PackedScene" uid="uid://bj7jqm76atcqg" path="res://src/game/map_context/cursor.tscn" id="3_fd4at"]
+[ext_resource type="PackedScene" uid="uid://btpbb2wwgi5hl" path="res://src/game/map_context/terrain_info_panel.tscn" id="4_fd4at"]
+[ext_resource type="PackedScene" uid="uid://dmvd3ea2ecf1w" path="res://src/game/map_context/units_panel.tscn" id="5_fd4at"]
+[ext_resource type="PackedScene" uid="uid://b66ttigyfohs0" path="res://src/game/map_context/options_panel.tscn" id="6_0yllm"]
+[ext_resource type="PackedScene" uid="uid://spda10feyawd" path="res://src/game/map_context/map_hud.tscn" id="7_0yllm"]
+[ext_resource type="PackedScene" uid="uid://d2dirut72kkoc" path="res://src/game/map_context/map_context_stage.tscn" id="8_h4qd8"]
+
+[node name="mapContext" type="Node2D" unique_id=1662010621]
+script = ExtResource("1_24em2")
+
+[node name="cursor" parent="." unique_id=1785540577 instance=ExtResource("3_fd4at")]
+position = Vector2(72, 136)
+
+[node name="TerrainInfoPanel" parent="." unique_id=878632882 instance=ExtResource("4_fd4at")]
+
+[node name="UnitsPanel" parent="." unique_id=1545515193 instance=ExtResource("5_fd4at")]
+
+[node name="Panel2" type="Panel" parent="." unique_id=81469949]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 104.0
+offset_bottom = 56.0
+
+[node name="Label" type="Label" parent="Panel2" unique_id=1115986530]
+layout_mode = 0
+offset_right = 82.0
+offset_bottom = 23.0
+
+[node name="OptionsPanel" parent="." unique_id=1792724228 instance=ExtResource("6_0yllm")]
+
+[node name="MapContextStage" parent="." unique_id=698027743 instance=ExtResource("8_h4qd8")]
+
+[node name="mapHud" parent="." unique_id=1322283231 instance=ExtResource("7_0yllm")]

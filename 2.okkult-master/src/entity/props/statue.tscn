@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://8xlvuc5aitks"]
+
+[ext_resource type="Script" uid="uid://cspgdv3bxqq6c" path="res://src/entity/props/Statue.cs" id="1_8rjsi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8rjsi"]
+size = Vector2(128, 256)
+
+[node name="Statue" type="StaticBody2D" groups=["Props"]]
+input_pickable = true
+script = ExtResource("1_8rjsi")
+CanInteract = true
+
+[node name="Body" type="Sprite2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_8rjsi")

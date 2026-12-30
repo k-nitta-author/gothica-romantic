@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://wevno6skc0gj"]
+
+[ext_resource type="Script" uid="uid://xsx5ogus0ldf" path="res://src/EmailView.cs" id="1_74ela"]
+
+[node name="EmailView" type="Control" unique_id=1034309701]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_74ela")

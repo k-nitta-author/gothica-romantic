@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://d052mhk3s6ea5"]
+
+[ext_resource type="Script" uid="uid://bkqh6w3u1p3f" path="res://src/entities/mob-npc/mob-npc.cs" id="1_ubnj4"]
+[ext_resource type="Script" uid="uid://ny8wo23x4svl" path="res://src/entities/actor_state_manager.gd" id="2_nhhx4"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_q6nq4"]
+
+[node name="Mob-npc" type="CharacterBody2D" unique_id=1399661662]
+motion_mode = 1
+script = ExtResource("1_ubnj4")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=839301044]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1266500594]
+shape = SubResource("CapsuleShape2D_q6nq4")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=405448047]
+
+[node name="stateManager" type="Node" parent="." unique_id=1276830867]
+script = ExtResource("2_nhhx4")

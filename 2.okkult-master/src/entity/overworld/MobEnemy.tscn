@@ -1,0 +1,71 @@
+[gd_scene load_steps=8 format=3 uid="uid://8k0ufcb0e51h"]
+
+[ext_resource type="Script" uid="uid://begf31bfxlpq6" path="res://src/entity/overworld/MobEnemy.cs" id="1_82542"]
+[ext_resource type="Texture2D" uid="uid://1od38k0at2ls" path="res://public/assets/images/overworld_enemy_small.png" id="2_kd275"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kd275"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qmyba"]
+size = Vector2(38, 40)
+
+[sub_resource type="Animation" id="Animation_qmyba"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_kd275"]
+resource_name = "idle"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.47),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [1, 2]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fv8sl"]
+_data = {
+&"RESET": SubResource("Animation_qmyba"),
+&"idle": SubResource("Animation_kd275")
+}
+
+[node name="MobEnemy" type="CharacterBody2D"]
+script = ExtResource("1_82542")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_kd275")
+hframes = 5
+region_enabled = true
+region_rect = Rect2(0, 0, 80, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_kd275")
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(-2, 6)
+shape = SubResource("RectangleShape2D_qmyba")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_fv8sl")
+}
+autoplay = "idle"

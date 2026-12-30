@@ -1,0 +1,16 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Ignore Editor settings
+.vscode/
+
+# Ignore assets directory
+assets/
+
+# Ignore Data Directory
+data/
+
+# Ignore in development Asset Files
+*.xcf
+*.psd

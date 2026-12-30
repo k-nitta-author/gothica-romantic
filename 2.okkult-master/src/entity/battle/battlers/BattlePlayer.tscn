@@ -1,0 +1,18 @@
+[gd_scene load_steps=5 format=3 uid="uid://bf7bt8a3ct7o3"]
+
+[ext_resource type="Shader" uid="uid://cdb1pyp46cl4t" path="res://public/assets/shaders/Outline.tres" id="1_rw161"]
+[ext_resource type="Script" uid="uid://cv1vylqqjdejh" path="res://src/entity/battle/BattlePlayer.cs" id="1_ymrvi"]
+[ext_resource type="Texture2D" uid="uid://qwy1oiw3fv1p" path="res://icon.svg" id="3_p5n24"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_p5n24"]
+shader = ExtResource("1_rw161")
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_thickness = 1.0
+
+[node name="BattlePlayer" type="Node2D"]
+material = SubResource("ShaderMaterial_p5n24")
+script = ExtResource("1_ymrvi")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+use_parent_material = true
+texture = ExtResource("3_p5n24")

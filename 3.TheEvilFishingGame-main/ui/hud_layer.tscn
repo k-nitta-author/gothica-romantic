@@ -1,0 +1,66 @@
+[gd_scene load_steps=2 format=3 uid="uid://b5mi1lxnq8o67"]
+
+[ext_resource type="Script" uid="uid://crv6noli23hrm" path="res://ui/HudLayer.cs" id="1_u6c1x"]
+
+[node name="HudLayer" type="CanvasLayer"]
+script = ExtResource("1_u6c1x")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+metadata/_edit_lock_ = true
+
+[node name="CurrencyLabel" type="Label" parent="Control"]
+layout_mode = 0
+offset_left = 989.0
+offset_top = 75.0
+offset_right = 1033.0
+offset_bottom = 98.0
+text = "Sigils:"
+
+[node name="CurrencyValueLabel" type="Label" parent="Control"]
+layout_mode = 0
+offset_left = 1051.0
+offset_top = 76.0
+offset_right = 1088.0
+offset_bottom = 99.0
+text = "1000"
+
+[node name="HPBar" type="ProgressBar" parent="Control"]
+layout_mode = 0
+offset_left = 104.0
+offset_top = 57.0
+offset_right = 507.0
+offset_bottom = 84.0
+value = 100.0
+show_percentage = false
+
+[node name="StaminaBar" type="ProgressBar" parent="Control"]
+layout_mode = 0
+offset_left = 106.0
+offset_top = 98.0
+offset_right = 507.0
+offset_bottom = 125.0
+value = 100.0
+show_percentage = false
+
+[node name="Item1Label" type="Label" parent="Control"]
+layout_mode = 0
+offset_left = 85.0
+offset_top = 488.0
+offset_right = 130.0
+offset_bottom = 511.0
+text = "Item1"
+
+[node name="Item2Label" type="Label" parent="Control"]
+layout_mode = 0
+offset_left = 196.0
+offset_top = 485.0
+offset_right = 241.0
+offset_bottom = 508.0
+text = "Item2"
