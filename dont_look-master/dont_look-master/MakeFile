@@ -1,2 +1,0 @@
-build-windows:
-	godot --headless "" --export-release "Windows Desktop" "./build/dont_look.exe"
